@@ -30,6 +30,11 @@ class ConditionalExecutor (private val condition: FutureBool) {
   private var onTaskAdded: RunnableBool? = null
   private var onTaskRemoved: RunnableBool? = null
 
+  private val pendingTasks = LinkedBlockingQueue<Runnable>()
+
+  private val lock = Any()
+  private var currentState = false
+
   init {
     checkCondition()
   }
@@ -39,11 +44,6 @@ class ConditionalExecutor (private val condition: FutureBool) {
     this.onTaskRemoved = onTaskRemoved
     return this
   }
-
-  private val pendingTasks = LinkedBlockingQueue<Runnable>()
-
-  private val lock = Any()
-  private var currentState = false
 
   private fun checkCondition (): Boolean {
     val newState = condition.getBoolValue()
