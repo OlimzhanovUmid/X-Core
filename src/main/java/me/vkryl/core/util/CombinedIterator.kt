@@ -14,29 +14,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * File created on 12/09/2022, 17:17.
+ * File created on 14/09/2023
  */
 
-package me.vkryl.core.util;
+package me.vkryl.core.util
 
-import java.util.Iterator;
+import java.util.NoSuchElementException
 
-import me.vkryl.core.lambda.Future;
+class CombinedIterator<T> (private val iterators: Iterator<Iterator<T>>) : Iterator<T> {
+  private var current: Iterator<T>? = null
 
-public class FutureIterator<T> implements Iterator<T> {
-  private final Iterator<? extends Future<T>> iterator;
+  constructor (iterators: Iterable<Iterator<T>>) : this(iterators.iterator())
 
-  public FutureIterator (Iterable<? extends Future<T>> iterator) {
-    this.iterator = iterator.iterator();
+  override fun hasNext (): Boolean {
+    while (current == null || !current!!.hasNext()) {
+      if (!iterators.hasNext()) {
+        current = null
+        return false
+      }
+      current = iterators.next()
+    }
+    return true
   }
 
-  @Override
-  public boolean hasNext () {
-    return iterator.hasNext();
-  }
-
-  @Override
-  public T next () {
-    return iterator.next().getValue();
+  override fun next (): T {
+    return current?.next() ?: throw NoSuchElementException()
   }
 }
