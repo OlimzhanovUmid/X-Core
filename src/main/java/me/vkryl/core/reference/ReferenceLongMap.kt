@@ -14,18 +14,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * File created on 11/06/2018
+ * File created on 26/02/2018
  */
 
-package me.vkryl.core.reference;
+package me.vkryl.core.reference
 
-import androidx.annotation.NonNull;
+// TODO maybe something more efficient?
+class ReferenceLongMap<T> : ReferenceMap<Long, T> {
+  constructor ()
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
+  constructor (isThreadSafe: Boolean) : super(isThreadSafe)
 
-public interface ReferenceCreator<T> {
-  default Reference<T> newReference (@NonNull T item) {
-    return new WeakReference<>(item);
-  }
+  constructor (isThreadSafe: Boolean, fullnessListener: ReferenceMap.FullnessListener<Long, T>?) : super(isThreadSafe, true, fullnessListener)
 }
