@@ -13,12 +13,10 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
- * File created on 11/07/2017
  */
 
-package me.vkryl.core.lambda;
+package me.vkryl.core.lambda
 
-public interface RunnableBool {
-  void runWithBool (boolean arg);
+fun interface RunnableBool {
+  fun runWithBool (arg: Boolean)
 }

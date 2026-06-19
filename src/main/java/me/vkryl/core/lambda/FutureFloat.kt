@@ -13,11 +13,10 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
- * File created on 23/03/2023
  */
-package me.vkryl.core.lambda;
 
-public interface FutureFloat {
-  float getFloatValue ();
+package me.vkryl.core.lambda
+
+fun interface FutureFloat {
+  fun getFloatValue (): Float
 }

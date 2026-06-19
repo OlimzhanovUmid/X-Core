@@ -13,12 +13,10 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
- * File created on 18/06/2024
  */
 
-package me.vkryl.core.lambda;
+package me.vkryl.core.lambda
 
-public interface RunnableFloat {
-  void runWithFloat (float arg);
+fun interface RunnableLong {
+  fun runWithLong (arg: Long)
 }
