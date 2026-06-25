@@ -20,6 +20,6 @@
 
 package me.vkryl.core.lambda
 
-interface FutureBool {
+fun interface FutureBool {
   fun getBoolValue (): Boolean
 }
